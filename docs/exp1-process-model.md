@@ -7,9 +7,30 @@
 | Experiment | 1 of 10 |
 | Student | Kushal Bhogi (24BCE0909) |
 | Project | PeerTutor: Campus Peer Tutoring and Session Booking System (own project, subject to faculty approval in Lab 1) |
-| Repository file | `docs/exp1-process-model.md`, tag `exp1-final` |
+| Repository | https://github.com/kushalb420/peertutor |
+| Report and tag | `docs/exp1-process-model.md`, tag `exp1-final` (https://github.com/kushalb420/peertutor/tree/exp1-final) |
 | Decision matrix | `docs/exp1-decision-matrix.xlsx` |
-| Product backlog | `docs/exp1-product-backlog.csv` and the GitHub Projects board |
+| Product backlog | `docs/exp1-product-backlog.csv` and the GitHub Projects board (https://github.com/users/kushalb420/projects/1) |
+
+## Aim, tools and expected outcomes
+
+**Aim:** to analyse the characteristics of the PeerTutor project and select, with written justification, the most suitable software process model.
+
+**Tools:** Google Docs and MS Word for the report; Google Sheets for the scoring matrix (exported to `.xlsx` and committed); Git and GitHub for the repository; GitHub Projects for the team board.
+
+**Expected outcomes:**
+
+- compare classical (Waterfall), evolutionary (Incremental, Prototyping) and agile (Scrum, FDD, Crystal Clear) process models for one real project;
+- identify the six project factors that decide which model fits PeerTutor;
+- justify the choice with a weighted decision matrix and tailor the selected model for Experiments 2 to 10.
+
+## Data used in this experiment
+
+| Data set | File or location | What it holds |
+|---|---|---|
+| Project factor ratings | Section 3 below; sheet *Project Factors* in `docs/exp1-decision-matrix.xlsx` | Six factors rated 1 to 5 with a reason for each |
+| Criteria, weights and model scores | Section 5 below; sheet *Decision Matrix* in `docs/exp1-decision-matrix.xlsx` | Six criteria (weights add up to 100), six models scored 1 to 5, weighted scores and ranks |
+| Initial product backlog | `docs/exp1-product-backlog.csv`; issues #1 to #15 on the board | 15 user stories with MoSCoW priority, story points and acceptance criteria |
 
 ## 1. Project title, team members and roles
 

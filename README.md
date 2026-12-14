@@ -1,0 +1,41 @@
+# PeerTutor: Campus Peer Tutoring and Session Booking System
+
+BCSE301P Software Engineering Lab, VIT Vellore (Prof Anil Kumar K).
+
+PeerTutor connects students who need help in a course with senior students who did well in it. Faculty mentors verify tutors, tutors publish availability slots, learners search and book sessions (in a study room or online), and a credit-point ledger rewards tutors and penalises no-shows.
+
+## Team
+
+| Member | Reg. no. | Roles |
+|---|---|---|
+| Kushal Bhogi | 24BCE0909 | Product owner, Architect, Quality lead, Scrum master and repository owner |
+
+## Process model
+
+Crystal Clear with one-week iterations, a prototyping Iteration 0, and the lab UML models as required work products. See [docs/exp1-process-model.md](docs/exp1-process-model.md).
+
+## Repository layout
+
+```
+peertutor/
+├── README.md
+├── docs/
+│   ├── exp1-process-model.md      Exp 1 report
+│   ├── exp1-decision-matrix.xlsx  Exp 1 weighted decision matrix
+│   ├── exp1-product-backlog.csv   Exp 1 initial product backlog
+│   ├── exp2-wbs/ … exp10-ui/      later experiments
+├── src/                           application code (if built)
+├── tests/                         JUnit, Selenium, JMeter files
+└── .github/workflows/             CI pipeline
+```
+
+## Workflow
+
+- `main` is protected; changes arrive through pull requests.
+- One branch per backlog item, for example `feature/exp6-class-diagram`.
+- Commit messages follow `type(expN): summary`, for example `docs(exp1): add process model report`.
+- Each experiment's final state is tagged `expN-final`.
+
+## How to run
+
+The application code is not built yet; this section will be filled in when `src/` has code.

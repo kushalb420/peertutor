@@ -165,7 +165,7 @@ Reasons tied to this project:
 | 9 | Iteration 8 | Unit, UI and load tests for booking and credits | JUnit, Selenium, JMeter |
 | 10 | Iteration 9 | UI design and screens | Figma (free tier) or draw.io |
 
-**Tools:** Git and GitHub (repository, pull requests, tags), GitHub Projects (board with columns Backlog, Sprint, In progress, Review and Done, as the lab requires), Microsoft Excel (decision matrix), and the modelling tools above.
+**Tools:** Git and GitHub (repository, pull requests, tags), GitHub Projects (board with columns Backlog, Sprint, In progress, Review and Done, as the lab requires), Google Sheets (decision matrix, exported to .xlsx), and the modelling tools above.
 
 **Initial product backlog:** 15 user stories with priorities and story points, in `docs/exp1-product-backlog.csv` and on the GitHub Projects board.
 

@@ -20,13 +20,20 @@
 
 To break PeerTutor into small pieces of work in four different ways (by product, process, place and role), estimate the effort, time, staffing and cost, and turn the estimate into a schedule in ProjectLibre.
 
+**Expected outcomes:**
+
+- build a WBS that follows the 100% rule and ends in work packages
+- show the same project in four WBS views
+- estimate effort with COCOMO and PERT
+- make a Gantt chart with linked tasks, milestones and a critical path
+
 ## 3. Tools used
 
 - ProjectLibre 1.9.8 for the schedule, Gantt chart, network diagram and workload chart
 - draw.io (web version) for the WBS diagrams
-- Google Sheets for the COCOMO and PERT calculations
-- Git and GitHub for the files
-- Java 17, Maven and JUnit 5 for the starter code
+- Google Sheets (web version) for the COCOMO and PERT calculations
+- Git 2.55 and GitHub for the files
+- Java 17, Maven and JUnit 5.10 for the starter code
 
 ## 4. Brief theory
 
@@ -49,7 +56,7 @@ The **critical path** is the longest chain of linked tasks. If a task on it is l
 7. The plan was built in ProjectLibre with linked tasks, five reviews and me as the only resource.
 8. The workload was levelled, the baseline was saved and the Gantt chart was exported as a PDF.
 
-**What differs from the handout** [4]
+**What differs from the handout**
 
 - The calculations are in Google Sheets, then exported to Excel format.
 - The tasks were imported into ProjectLibre from a file made from the estimates, not typed in one by one.
@@ -71,7 +78,16 @@ The **critical path** is the longest chain of linked tasks. If a task on it is l
 
 **Work breakdown structure**
 
-All four views hold the same 27 packages. Only the grouping changes. For the geographic view, I assumed the team is split between Vellore and Chennai, with hosting in the cloud. The diagrams are at the end of this section.
+All four views hold the same 27 packages. Only the grouping changes. For the geographic view, I assumed the team is split between Vellore and Chennai, with hosting in the cloud. The diagrams are at the end of this section, and these are the groups at the top of each one.
+
+| View | Top-level groups |
+| --- | --- |
+| Product | 1 Accounts and tutor approval, 2 Availability and search, 3 Booking, 4 Credits and ratings, 5 Alerts and online sessions, 6 Administration, 7 Models and design, 8 Testing and release, 9 Project management |
+| Process | 1 Project management, 2 Requirements, 3 Design, 4 Implementation, 5 Testing, 6 Deployment |
+| Geographic | 1 Vellore team (backend, database, models), 2 Chennai team (screens, UI, testing), 3 Cloud (external services, hosting) |
+| Role | 1 Product owner, 2 Architect, 3 Developer, 4 Quality lead, 5 Scrum master and repository owner |
+
+Each package has one owner and takes between 8 and 22 hours, which is inside the 8 to 80 hours given in the handout.
 
 **WBS dictionary**
 
@@ -90,7 +106,7 @@ These are the entries for eight important packages. I own all of them, since I w
 
 **COCOMO estimate**
 
-I estimated PeerTutor at about 4,000 lines of code, or 4 KLOC. The cost uses an assumed rate of ₹50,000 per person-month. The size is a guess, so I also tried 3 and 5 KLOC.
+I estimated PeerTutor at about 4,000 lines of code, or 4 KLOC. That is 600 lines for accounts, 750 for search, 650 for booking, 700 for credits and ratings, 450 for alerts and online sessions, 450 for administration and 400 for shared code. The cost uses an assumed rate of ₹50,000 per person-month. The size is a guess, so I also tried 3 and 5 KLOC.
 
 - Effort: E = 2.4 × 4<sup>1.05</sup> = 10.29 person-months
 - Duration: D = 2.5 × 10.29<sup>0.38</sup> = 6.06 months
@@ -107,7 +123,39 @@ Changing the size by 1 KLOC moves the cost by more than ₹1,30,000, so a lot de
 
 **PERT estimate**
 
-O, M and P for all 27 packages are in [exp2-estimation.xlsx](exp2-estimation.xlsx). For example, package 1.1 has O = 2, M = 3 and P = 6 days, so Te = (2 + 4 × 3 + 6) ÷ 6 = 3.3 days and the standard deviation is (6 − 2) ÷ 6 = 0.67 days.
+The table gives O, M, P, Te and the standard deviation (SD) in days for every package. The hours use the share of the day I can give to that task. The sheet itself is [exp2-estimation.xlsx](exp2-estimation.xlsx).
+
+| ID | Work package | O | M | P | Te | SD | Hours | After | Critical |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1.1 | Sign-in and roles | 2 | 3 | 6 | 3.3 | 0.67 | 13.2 | 7.2, 7.1 | Yes |
+| 1.2 | Tutor application form | 1 | 2 | 4 | 2.2 | 0.50 | 8.8 | 1.1 | Yes |
+| 1.3 | Faculty approval | 1 | 2 | 4 | 2.2 | 0.50 | 8.8 | 1.2 | Yes |
+| 2.1 | Availability slots | 2 | 3 | 6 | 3.3 | 0.67 | 13.2 | 1.3 | Yes |
+| 2.2 | Tutor search and ranking | 2 | 4 | 7 | 4.2 | 0.83 | 16.8 | 2.1 | Yes |
+| 3.1 | Booking with capacity check | 3 | 5 | 10 | 5.5 | 1.17 | 22.0 | 2.2, 4.1 | Yes |
+| 3.2 | Cancellation and refund | 1 | 2 | 4 | 2.2 | 0.50 | 8.8 | 3.1 | Yes |
+| 4.1 | Credit ledger and balance | 2 | 3 | 7 | 3.5 | 0.83 | 14.0 | 1.1, 2.2 | Yes |
+| 4.2 | Attendance, no-show and appeals | 2 | 3 | 6 | 3.3 | 0.67 | 13.2 | 3.1, 3.2 | Yes |
+| 4.3 | Tutor ratings | 1 | 2 | 3 | 2.0 | 0.33 | 8.0 | 4.2 | Yes |
+| 5.1 | Email and app notifications | 2 | 3 | 5 | 3.2 | 0.50 | 12.8 | 3.2, 4.3 | Yes |
+| 5.2 | Video-meeting link | 2 | 3 | 8 | 3.7 | 1.00 | 14.8 | 3.1, 5.1 | Yes |
+| 6.1 | Courses and study rooms | 2 | 3 | 4 | 3.0 | 0.33 | 12.0 | 1.1, 5.2 | Yes |
+| 6.2 | Credit-rule settings | 1 | 2 | 3 | 2.0 | 0.33 | 8.0 | 4.2, 6.1 | Yes |
+| 7.1 | Wireframe prototype | 3 | 4 | 7 | 4.3 | 0.67 | 8.6 | None | No |
+| 7.2 | ER model and database schema | 2 | 3 | 6 | 3.3 | 0.67 | 13.2 | 9.1 | Yes |
+| 7.3 | DFDs and behaviour models | 4 | 6 | 10 | 6.3 | 1.00 | 12.6 | 7.2 | No |
+| 7.4 | Use-case, class and interaction models | 5 | 7 | 11 | 7.3 | 1.00 | 14.6 | 7.3, 8.3 | No |
+| 7.5 | Architecture and deployment model | 3 | 4 | 6 | 4.2 | 0.50 | 8.4 | 7.4 | No |
+| 7.6 | UI design | 2 | 4 | 7 | 4.2 | 0.83 | 8.4 | 7.1, 7.5 | No |
+| 8.1 | Unit and integration tests | 3 | 5 | 9 | 5.3 | 1.00 | 10.6 | 3.1, 7.6 | No |
+| 8.2 | UI and load tests | 3 | 4 | 7 | 4.3 | 0.67 | 8.6 | 8.1, 3.2 | No |
+| 8.3 | CI pipeline and pilot hosting | 2 | 4 | 7 | 4.2 | 0.83 | 8.4 | 1.1, 7.3 | No |
+| 8.4 | Regression test and final release | 1 | 2 | 4 | 2.2 | 0.50 | 8.8 | 6.2, 8.2, 7.6 | Yes |
+| 9.1 | Process model, WBS and estimate | 3 | 4 | 6 | 4.2 | 0.50 | 16.8 | None | Yes |
+| 9.2 | Iteration planning, reviews and reflection | 45 | 50 | 55 | 50.0 | 1.67 | 20.0 | None | No |
+| 9.3 | Final report and handover | 1 | 2 | 4 | 2.2 | 0.50 | 8.8 | 8.4, 9.2 | Yes |
+
+For example, package 1.1 has O = 2, M = 3 and P = 6 days, so Te = (2 + 4 × 3 + 6) ÷ 6 = 3.3 days and the standard deviation is (6 − 2) ÷ 6 = 0.67 days.
 
 The 27 packages add up to **322.2 hours**, which is about 2 person-months at 160 hours a month, or about ₹1,00,500.
 
@@ -192,15 +240,48 @@ PeerTutor is now split into 27 work packages and shown in four views, with dicti
 - **Folder:** docs/exp2-wbs
 - **Tag:** exp2-final (https://github.com/kushalb420/peertutor/tree/exp2-final)
 
-## 10. AI-use declaration
+## 10. Viva questions
 
-I used an AI assistant in this experiment [4]. It suggested the estimates, helped prepare the WBS, the schedule and the starter code, and drafted the report. I approved the cost rate and the tools, asked for code to be added to the repository, and had the report changed where it was too long or missing details.
+**1. State the 100% rule. Why does it matter?**
+
+The parts under any heading of a WBS must add up to all of its work, and nothing more. It matters because missing work is not estimated or planned, and extra work adds cost that nobody asked for.
+
+**2. What makes a good work package?**
+
+It has one clear deliverable, one owner and a way to check that it is done. It is small enough to estimate, usually 8 to 80 hours, and it does not overlap with another package. In PeerTutor, package 3.1 delivers booking and is accepted when two learners cannot both get the last place.
+
+**3. When would a geographic WBS be more useful than a product WBS?**
+
+It is more useful when teams in different places do the work, such as an offshore project. It shows what each location is responsible for and where work has to be handed over between them.
+
+**4. What are the three modes of COCOMO and how do they differ?**
+
+- **Organic:** a small team on a familiar kind of project, with E = 2.4 × KLOC<sup>1.05</sup>.
+- **Semi-detached:** a medium project with mixed experience, with E = 3.0 × KLOC<sup>1.12</sup>.
+- **Embedded:** a project with tight hardware, software or other limits, with E = 3.6 × KLOC<sup>1.20</sup>.
+
+The effort grows faster with size from organic to embedded. PeerTutor uses the organic mode [2].
+
+**5. Why does PERT weight the most likely value by 4?**
+
+The most likely value happens more often than the two extremes, so it should count more. PERT is based on the beta distribution, and (O + 4M + P) ÷ 6 is a simple estimate of its average. The sum is divided by 6 because the weights are 1 + 4 + 1.
+
+**6. What is the critical path, and what happens if a task on it slips?**
+
+It is the longest chain of linked tasks, and it sets the earliest finish date. Tasks on it have no slack, so if one slips by two days, the project ends two days later unless time is saved on another critical task. In PeerTutor, 18 of the 27 packages are on it.
+
+**7. What is the difference between effort and duration?**
+
+Effort is the amount of work, in person-hours or person-months. Duration is the time it takes on the calendar. For example, booking (3.1) lasts 5.5 days, but I give it half of each 8-hour day, so the effort is 22 hours.
+
+## 11. AI-use declaration
+
+I used an AI assistant in this experiment. It suggested the estimates, helped prepare the WBS, the schedule and the starter code, and drafted the report and the viva answers. I approved the cost rate and the tools, asked for code to be added to the repository, and had the report changed where it was too long or missing details.
 
 ## References
 
 1. Project Management Institute, Practice Standard for Work Breakdown Structures, 3rd ed. PMI, 2019.
 2. B. W. Boehm, Software Engineering Economics. Prentice-Hall, 1981.
 3. D. G. Malcolm, J. H. Roseboom, C. E. Clark and W. Fazar, “Application of a technique for research and development program evaluation,” Operations Research, vol. 7, no. 5, pp. 646–669, 1959.
-4. Anil Kumar K, “Experiment 2: Work breakdown structure and estimation,” BCSE301P lab handout, VIT Vellore, December 2026.
 
 *Prepared by Kushal Bhogi (24BCE0909).*

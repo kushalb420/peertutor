@@ -1,124 +1,124 @@
 # Experiment 2: Work Breakdown Structure and Estimation
 
+Kushal Bhogi, 24BCE0909. BCSE301P Software Engineering Lab, VIT Vellore. 16 December 2026.
+
 ## 1. Experiment details
 
-| Item | Details |
-|---|---|
-| Course | BCSE301P Software Engineering Lab, VIT Vellore |
-| Project | PeerTutor: campus peer tutoring and session booking system |
-| Student | Kushal Bhogi, 24BCE0909 (solo team) |
-| Date | 16 December 2026 |
+This is Experiment 2, Work Breakdown Structure and Estimation, for the PeerTutor project. It is dated 16 December 2026, and I am working as a solo team.
 
 ## 2. Aim
 
-To break PeerTutor into a work breakdown structure in four ways (product, process, geographic and role based), to estimate its effort, duration, staffing and cost, and to turn the estimate into a schedule in ProjectLibre.
+To break PeerTutor into small pieces of work in four different ways, estimate the effort, time and cost, and turn that into a schedule.
 
 ## 3. Tools used
 
-- ProjectLibre 1.9.8 (schedule, Gantt chart, network diagram, resource histogram)
-- draw.io web version (WBS trees)
-- Google Sheets (COCOMO and PERT calculations, exported to .xlsx)
-- Git and GitHub (version control)
+I used ProjectLibre 1.9.8 for the schedule, draw.io (web version) for the WBS diagrams, Google Sheets for the calculations, and Git and GitHub for the files. The starter code uses Java 17, Maven and JUnit 5.
 
 ## 4. Brief theory
 
-A WBS splits the whole scope into smaller deliverables until each piece can be estimated and given to one owner. The smallest pieces are called work packages. The 100% rule says the children of a node must add up to exactly the work of that node, with nothing missing and nothing extra. The same packages can be grouped by component, by life-cycle phase, by location or by role. The grouping changes, the packages do not.
+A **work breakdown structure** splits a project into pieces small enough to estimate and finish. These pieces are called work packages. The 100% rule says the pieces under any heading must cover all of its work and nothing extra [1].
 
-Basic COCOMO estimates from the top down. In organic mode, E = 2.4 x KLOC^1.05 person-months and D = 2.5 x E^0.38 months, and the average staff is E / D. It is quick, but it is only as good as the size guess.
+**COCOMO** estimates from the size of the code. For a small team on a familiar kind of project (organic mode), effort E = 2.4 × KLOC<sup>1.05</sup> person-months and duration D = 2.5 × E<sup>0.38</sup> months [2]. The answer is only as good as the size you guess.
 
-PERT estimates from the bottom up. Each package gets an optimistic (O), most likely (M) and pessimistic (P) duration. The expected duration is Te = (O + 4M + P) / 6 and the standard deviation is (P - O) / 6.
+**PERT** estimates each task separately with three values: optimistic (O), most likely (M) and pessimistic (P) [3]. The expected time is Te = (O + 4M + P) ÷ 6.
 
-The critical path is the longest chain of dependent tasks. It fixes the finish date, so a delay on it delays the project. A task off the path can slip by its slack first. Effort is the work done (person-hours) and duration is the time it takes on the calendar.
+The **critical path** is the longest chain of linked tasks. If a task on it is late, the whole project is late. Tasks outside it have some spare time, called slack.
 
 ## 5. Procedure and deviations
 
-1. The deliverables were listed from the 15 user stories of Experiment 1, plus the lab models, testing, release and project management.
-2. The product-based WBS was drawn first with 9 branches and 27 work packages, and the 100% rule was checked for every branch.
-3. The same 27 packages were regrouped into the process, geographic (Vellore, Chennai, cloud) and role-based views.
-4. Dictionary entries were written for 8 packages.
-5. The size was taken as 4 KLOC and basic COCOMO (organic) was applied, with a check at 3 and 5 KLOC.
-6. O, M and P were set for all 27 packages, and Te and the standard deviation were worked out in the sheet.
-7. The plan was built in ProjectLibre with Te as the duration, finish-to-start links, 5 review milestones and Kushal Bhogi as the only resource.
-8. The load was checked and levelled, the baseline was saved, and the Gantt chart was exported as PDF.
+The starting point was the 15 user stories from Experiment 1, plus the lab models, testing and project management. That gave 27 work packages in 9 groups. The product view was drawn first, and the same packages were then rearranged by process, place and role. Next came the COCOMO and PERT sheet. Last, the plan was built in ProjectLibre, the workload was levelled and the baseline was saved.
 
-**Deviations from the handout**
+A few things differ from the handout [4]:
 
-- Google Sheets was used in place of Calc or Excel. The sheet was exported to .xlsx with its formulas.
-- The tasks were brought into ProjectLibre through a Microsoft Project XML file made from the estimates, not typed in one at a time.
-- In ProjectLibre the branches are listed in the order the work happens. Branches 4 and 9 each appear twice because their packages run at two different times. Package numbers are the same as in the WBS.
-- Package 7.4 is held back with a start date of 7 January 2027 for levelling. The sheet shows this as a link from 8.3, but ProjectLibre read that link as circular between the two summary tasks.
-- Milestones are placed at the plan review, the three pilot releases and the finish, and not at the end of every one-week iteration.
+- The calculations are in Google Sheets, then exported to Excel format.
+- The tasks were imported into ProjectLibre from a file made from the estimates, not typed in one by one.
+- Groups 4 and 9 appear twice in the plan because their tasks happen at two different times.
+- Task 7.4 waits for a fixed date, 7 January. ProjectLibre would not accept a link from 8.3 there.
+- Reviews come after planning, at the three pilot releases and at the end, not after every week.
 
 ## 6. Outputs
 
-**Files in docs/exp2-wbs/**
+### Work breakdown structure
 
-| File | Content |
-|---|---|
-| `peertutor-wbs.drawio` | All four WBS views, one per page |
-| `wbs-product.svg`, `wbs-process.svg`, `wbs-geographic.svg`, `wbs-role.svg` | The four views as images |
-| `wbs-dictionary.md` | Dictionary entries for 8 work packages |
-| `exp2-estimation.xlsx` | COCOMO and PERT calculations |
-| `peertutor-schedule.pod` | ProjectLibre plan with links, resource and baseline |
-| `peertutor-gantt.pdf` | Gantt chart exported from ProjectLibre |
+All four views hold the same 27 packages. Only the grouping changes. For the geographic view, I assumed the team is split between Vellore and Chennai, with hosting in the cloud. The diagrams are at the end of this section.
 
-**COCOMO (organic mode), at a rate of ₹50,000 per person-month**
+The dictionary describes the important packages. Five of the eight entries are below, and the rest are in [wbs-dictionary.md](wbs-dictionary.md). I own all of them, since I work alone.
 
-| Size | Effort (PM) | Duration (months) | Cost |
-|---|---|---|---|
-| 3 KLOC | 7.61 | 5.41 | ₹3,80,500 |
-| 4 KLOC (used) | 10.29 | 6.06 | ₹5,14,500 |
-| 5 KLOC | 13.01 | 6.63 | ₹6,50,500 |
+| ID | Work package | What it delivers | Accepted when |
+| --- | --- | --- | --- |
+| 1.1 | Sign-in with a VIT email and a role for each user | Sign-in page and user table | Only VIT email addresses can register |
+| 2.2 | Search by course code | Search page, ranked by rating and nearest free slot | Only approved tutors are shown |
+| 3.1 | Booking a place, with capacity and credit checks | Booking page and service | Two learners cannot both get the last place |
+| 4.1 | A ledger of every credit and debit | Ledger table and history page | The balance equals the sum of the entries |
+| 7.2 | Data model for users, slots, bookings and credits | ER diagram and schema.sql | The schema runs without errors on an empty database |
 
-At 4 KLOC the average staff is 10.29 / 6.06 = 1.7 people. The rate is an assumption.
+### Effort and cost
 
-**PERT (bottom up).** The 27 packages add up to 322.2 hours, which is 2.01 person-months at 160 hours a month, or about ₹1,00,500.
+I estimated PeerTutor at about 4,000 lines of code, or 4 KLOC. COCOMO then gives **10.29 person-months** of effort over **6.06 months**, or about 1.7 people. At an assumed ₹50,000 per person-month, the cost is **₹5,14,500**.
 
-COCOMO gives about five times the bottom-up figure. COCOMO covers full-time industrial work with complete documentation and testing. The PERT figures cover a pilot version built by one student, and they may also be optimistic. The two figures are best read as an upper and a lower limit.
+The size is a guess, so I also tried 3 and 5 KLOC. The cost moves between ₹3,80,500 and ₹6,50,500, which shows how much depends on that one number.
 
-**Schedule**
+PERT gives a much smaller answer. The 27 packages add up to **322.2 hours**, or about 2 person-months. COCOMO is roughly five times higher. It is based on full software projects with complete testing and documentation, while my PERT values are for a pilot built by one student. My values may also be too hopeful. I would treat the two as a low and a high limit.
 
-| Milestone | Date |
-|---|---|
-| Start | 14 December 2026 |
-| Review 1: plan and data model ready | 23 December 2026 |
-| Review 2: pilot release 1 (tutor search) | 13 January 2027 |
-| Review 3: pilot release 2 (booking) | 28 January 2027 |
-| Review 4: pilot release 3 (credits, ratings, alerts) | 16 February 2027 |
-| Review 5: project complete | 1 March 2027 |
+### Schedule
 
-The plan takes 55.5 working days on a Monday to Friday calendar. Holidays and exam weeks are not included, so they would push the dates back.
+The plan runs from 14 December 2026 to 1 March 2027, which is **55.5 working days**. It doesn't include holidays or exam weeks, so the real dates could be later.
 
-**Critical path:** 9.1, 7.2, 1.1, 1.2, 1.3, 2.1, 2.2, 4.1, 3.1, 3.2, 4.2, 4.3, 5.1, 5.2, 6.1, 6.2, 8.4, 9.3. Its standard deviation is 2.76 days, so there is about a 95% chance of finishing within 60 working days. Outside the path, 7.1 has 3.2 days of slack, 9.2 has 3.3 days, and the remaining model and testing packages have 7.8 days.
+The main dates are the plan and data model on 23 December, tutor search on 13 January, booking on 28 January, ratings and alerts on 16 February, and the finish on 1 March.
 
-**Resource levelling.** One person is available for at most 80% of an 8-hour day: 50% for the main package, 25% for a side package and 5% for management.
+The critical path has 18 of the 27 packages. It starts with planning and the data model, goes through sign-in, search, the credit ledger, booking, ratings, alerts and the admin pages, and ends with the final test and report. PERT gives about a 95% chance of finishing within 60 working days. The other design and testing tasks mostly have about 7.8 days of slack.
 
-| Plan | Duration | Highest load | Time overloaded |
-|---|---|---|---|
-| Technical links only | 52.2 days | 230% | 10.5 days |
-| After levelling | 55.5 days | 80% | None |
+Before levelling, the plan took 52.2 days but needed me to work at up to 230% of a normal day. I limited myself to 80%. That removed every overload and added only 3.3 days. The Gantt chart is in [peertutor-gantt.pdf](peertutor-gantt.pdf).
 
-The figures before levelling come from a separate calculation on the same estimates. The levelled load is the one shown in the ProjectLibre histogram. Levelling costs 3.3 days.
+### Starter code
 
-## 7. Consistency check against Experiment 1
+The plan puts coding after this experiment, but a small start was added so that the repository is not just documents. It has the rules for tutor slots, booking, cancelling and credits. Nine JUnit tests cover them, including one where 20 learners try to book the last place at once and only one succeeds. GitHub Actions runs the tests on every push. There are no screens, login or database yet.
 
-| Item | Experiment 1 | Experiment 2 | Result |
-|---|---|---|---|
-| Scope | 15 user stories, US-01 to US-15 | Every story belongs to one package in branches 1 to 6 | Matches |
-| Lab models | Required work products for Exp 3 to Exp 10 | Packages 7.2 to 7.6, 8.1 and 8.2 | Matches |
-| Prototype | Wireframes in Iteration 0 (14 to 20 December) | 7.1 runs 14 to 18 December | Matches |
-| Pilot | Search and booking after about four iterations | Search on 13 January, booking on 28 January | Search fits, booking is about two weeks later |
-| Roles | Product owner, architect, quality lead, scrum master | Developer added for the coding packages | Changed |
-| Lab model timing | One experiment per iteration, up to Iteration 9 | Some models are planned earlier than their lab week | Changed |
+The main checks are in [BookingService.java](../../src/peertutor/BookingService.java).
 
-The booking release is later because one person cannot work on the models, the credit ledger and booking at the same time. The dates in this plan replace the rough pilot date in Experiment 1.
+**Product view**
+
+![Product view of the PeerTutor WBS](wbs-product.svg)
+
+**Process view**
+
+![Process view of the PeerTutor WBS](wbs-process.svg)
+
+**Geographic view**
+
+![Geographic view of the PeerTutor WBS](wbs-geographic.svg)
+
+**Role view**
+
+![Role view of the PeerTutor WBS](wbs-role.svg)
+
+## 7. Consistency with Experiment 1
+
+Most of it matches. All 15 user stories have a place in the WBS, the lab models are included as packages, and the prototype still falls in Iteration 0.
+
+Two things changed. Experiment 1 said search and booking would be ready after about four weeks. Search still fits that, but booking is now planned for 28 January, about two weeks later, because the credit ledger has to come first. I also added a developer role, which I had missed in Experiment 1.
 
 ## 8. Result
 
-PeerTutor was broken into 27 work packages and shown in four WBS views, with dictionary entries for 8 packages. COCOMO gave 10.29 person-months, 6.06 months, 1.7 people and ₹5,14,500 for 4 KLOC, and PERT gave 322.2 hours of work. The ProjectLibre plan has linked tasks, five review milestones, a levelled resource and a saved baseline. It runs from 14 December 2026 to 1 March 2027, with an 18-package critical path.
+PeerTutor is now split into 27 work packages and shown in four views. COCOMO gave 10.29 person-months and ₹5,14,500, while PERT gave 322.2 hours. The ProjectLibre plan finishes on 1 March 2027 with no overload, and its baseline is saved.
 
 ## 9. Repository and tag
 
-- Repository: https://github.com/kushalb420/peertutor
-- Folder: `docs/exp2-wbs/`
-- Tag: `exp2-final`
+The files are at https://github.com/kushalb420/peertutor in the folder docs/exp2-wbs, under the tag exp2-final.
+
+## 10. Use of AI
+
+I used Claude, an AI assistant, in this experiment. The handout asks for AI use to be recorded [4], so here is what it did and what I did.
+
+**What I asked for.** I asked it to complete this experiment in the same way as the first. It prepared the WBS views, the estimates and the text, built the spreadsheet and the ProjectLibre plan, and wrote the starter code and its tests.
+
+**What I decided.** I approved the cost rate and the use of ProjectLibre. I also felt that the repository looked empty without code, which is why the starter code was added.
+
+**What I changed.** I found the first report too long and too full of tables, so I had it rewritten in simpler words.
+
+## References
+
+1. Project Management Institute, Practice Standard for Work Breakdown Structures, 3rd ed. PMI, 2019.
+2. B. W. Boehm, Software Engineering Economics. Prentice-Hall, 1981.
+3. D. G. Malcolm, J. H. Roseboom, C. E. Clark and W. Fazar, “Application of a technique for research and development program evaluation,” Operations Research, vol. 7, no. 5, pp. 646–669, 1959.
+4. Anil Kumar K, “Experiment 2: Work breakdown structure and estimation,” BCSE301P lab handout, VIT Vellore, December 2026.

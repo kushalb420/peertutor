@@ -1,5 +1,7 @@
 # PeerTutor: Campus Peer Tutoring and Session Booking System
 
+![CI](https://github.com/kushalb420/peertutor/actions/workflows/ci.yml/badge.svg?branch=main)
+
 BCSE301P Software Engineering Lab, VIT Vellore (Prof Anil Kumar K).
 
 PeerTutor connects students who need help in a course with senior students who did well in it. Faculty mentors verify tutors, tutors publish availability slots, learners search and book sessions (in a study room or online), and a credit-point ledger rewards tutors and penalises no-shows.
@@ -28,7 +30,7 @@ peertutor/
 │   ├── exp1-decision-matrix.xlsx  Exp 1 weighted decision matrix
 │   ├── exp1-product-backlog.csv   Exp 1 initial product backlog
 │   ├── exp2-wbs/ … exp10-ui/      later experiments
-├── src/                           application code (if built)
+├── src/                           application code (core rules so far)
 ├── tests/                         JUnit, Selenium, JMeter files
 └── .github/workflows/             CI pipeline
 ```
@@ -42,4 +44,10 @@ peertutor/
 
 ## How to run
 
-The application code is not built yet; this section will be filled in when `src/` has code.
+You need Java 17 and Maven.
+
+```
+mvn test
+```
+
+Only the core rules are written so far: tutor slots, booking, cancellation and the credit ledger. There are no screens, login or database yet. GitHub Actions runs the tests on every push.

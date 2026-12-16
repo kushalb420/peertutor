@@ -14,11 +14,17 @@
 | Decision matrix | `docs/exp1-decision-matrix.xlsx` |
 | Product backlog | `docs/exp1-product-backlog.csv` and the GitHub Projects board (https://github.com/users/kushalb420/projects/1) |
 
-## 1. Aim and tools
+## 1. Aim, tools and outcomes
 
 **Aim:** to study the PeerTutor project and choose the software process model that suits it best, with reasons.
 
-**Tools:** Google Docs and MS Word for the report, Google Sheets for the decision matrix, Git and GitHub for the repository, and GitHub Projects for the board.
+**Tools:** Google Docs (web version) and MS Word 16 for the report, Google Sheets (web version) for the decision matrix, Git 2.55 and GitHub for the repository, and GitHub Projects for the board.
+
+**Expected outcomes:**
+
+- compare classical, evolutionary and agile process models for one real project
+- find the project factors that decide which model fits
+- justify the choice with a weighted decision matrix
 
 ## 2. Brief theory
 
@@ -74,7 +80,7 @@ The hard part is booking. If two learners try to take the last place at the same
 
 ## 6. Project characteristics
 
-Each factor is rated from 1 (low) to 5 (high), as the handout asks [2].
+Each factor is rated from 1 (low) to 5 (high), as the handout asks.
 
 | No. | Factor | Rating | Reason |
 | --- | --- | --- | --- |
@@ -95,11 +101,11 @@ Six models are compared here. Waterfall, Incremental, Prototyping and Scrum are 
 
 **Prototyping** shows users a quick mock-up to settle unclear requirements. It would help with the search and booking screens, but the mock-up is not a working release.
 
-**Scrum** works in short sprints from a backlog, with three roles and five events [3]. It handles change well and keeps users involved, but it expects a team.
+**Scrum** works in short sprints from a backlog, with three roles and five events [2]. It handles change well and keeps users involved, but it expects a team.
 
 **Feature-Driven Development (FDD)** starts with a domain model and a list of features, then designs and builds one small feature at a time. The modelling fits this lab, but its roles need several people.
 
-**Crystal Clear** is a light method for small teams, and Cockburn describes it through properties instead of fixed ceremonies [4]. It asks for frequent delivery, regular reflection and easy access to users, and leaves the team to choose its own documents.
+**Crystal Clear** is a light method for small teams, and Cockburn describes it through properties instead of fixed ceremonies [3]. It asks for frequent delivery, regular reflection and easy access to users, and leaves the team to choose its own documents.
 
 The others were left out early. Spiral and RUP are too heavy for one person, XP needs a pair, Kanban suits support work without release dates, and the V-Model is mostly meant for safety-critical systems.
 
@@ -178,7 +184,27 @@ Each iteration is one week, Monday to Sunday, so every lab falls inside one. Ite
 | 9 | Unit, UI and load tests | JUnit, Selenium, JMeter |
 | 10 | UI design | Figma or draw.io |
 
-The first backlog has 15 user stories with priorities and story points. They are in `docs/exp1-product-backlog.csv` and on the GitHub board, along with the lab deliverables.
+**First product backlog**
+
+The first backlog has 15 user stories, which add up to 55 story points. They are in `docs/exp1-product-backlog.csv` and on the GitHub board, along with the lab deliverables.
+
+| ID | User story | Priority | Points |
+| --- | --- | --- | --- |
+| US-01 | As a student, I want to sign in with my VIT email so that only campus users can use PeerTutor. | Must | 3 |
+| US-02 | As a senior student, I want to apply to tutor a course with my grade so that I can help juniors. | Must | 3 |
+| US-03 | As a faculty mentor, I want to approve or reject tutor applications for my course so that only qualified students tutor. | Must | 3 |
+| US-04 | As a peer tutor, I want to publish weekly availability slots so that learners can book me. | Must | 5 |
+| US-05 | As a learner, I want to search tutors by course code so that I find help for a specific subject. | Must | 5 |
+| US-06 | As a learner, I want to book a free slot so that I get a confirmed session. | Must | 8 |
+| US-07 | As a learner, I want to cancel a booking so that the place is freed for others. | Must | 3 |
+| US-08 | As a learner, I want booking confirmations and reminders by email and app notification so that I do not miss a session. | Should | 3 |
+| US-09 | As a peer tutor, I want an online session to get a video-meeting link automatically so that I do not create one by hand. | Should | 5 |
+| US-10 | As a peer tutor, I want to mark attendance after a session so that credits are settled. | Must | 3 |
+| US-11 | As a learner, I want to rate a tutor after a session so that good tutors rank higher. | Should | 3 |
+| US-12 | As a student, I want to see my credit balance and history so that I know how many sessions I can book. | Must | 3 |
+| US-13 | As a faculty mentor, I want to resolve a no-show appeal so that unfair penalties can be reversed. | Could | 3 |
+| US-14 | As an administrator, I want to manage courses, study rooms and room capacities so that bookings use valid data. | Must | 3 |
+| US-15 | As an administrator, I want to set the credit-point rules so that the economy can be tuned without code changes. | Could | 2 |
 
 ## 11. Risks of the chosen model and how I will reduce them
 
@@ -210,15 +236,52 @@ Six process models were compared for PeerTutor with a weighted decision matrix. 
 - **Tag:** exp1-final (https://github.com/kushalb420/peertutor/tree/exp1-final)
 - **Project board:** https://github.com/users/kushalb420/projects/1
 
-## 16. AI-use declaration
+## 16. Viva questions
 
-I used an AI assistant in this experiment [2]. It suggested the project idea and the scores, helped me compare the process models, and drafted the report. I decided to take a project outside the given list, work alone and choose a model from outside the handout. I also checked the report against my own list and had the missing parts and unclear wording fixed.
+**1. Why is the waterfall model a poor fit for most web applications today?**
+
+The requirements of a web application keep changing once people start using it. Waterfall fixes the requirements at the start and shows users a working system only at the end, so a wrong guess is found late and costs more to fix. Web applications are also easy to update often, and waterfall makes no use of that.
+
+**2. How does the V-Model link each development phase to a test level?**
+
+Each phase on the left side of the V has a matching test on the right side. Requirements are checked by acceptance testing, system design by system testing, high-level design by integration testing, and detailed module design by unit testing. Coding is at the bottom. The tests for a phase are planned during that phase, not after the code is written.
+
+**3. What is the difference between incremental and iterative development?**
+
+Incremental development adds a new part each time, such as booking first and ratings later. Iterative development goes back to the same part and improves it, such as changing the search ranking after feedback. Most agile projects do both.
+
+**4. Why is risk analysis central to the spiral model?**
+
+Every loop of the spiral starts by asking what could go wrong. The biggest risk decides what to do next, such as building a prototype or testing a difficult part. The team can also stop early if the risk is too high, before spending more money. This is why the model suits large and risky projects.
+
+**5. When should a prototype be thrown away rather than evolved?**
+
+It should be thrown away when it was made quickly only to understand the requirements, and its code or design is not good enough for real use. It can be evolved when it was built properly from the start on a design that can grow. The PeerTutor prototype is only a set of wireframes, so it will be thrown away.
+
+**6. Name the three Scrum roles, the five events and the three artefacts.**
+
+- **Roles:** Product Owner, Scrum Master and Developers
+- **Events:** the Sprint, Sprint Planning, Daily Scrum, Sprint Review and Sprint Retrospective
+- **Artefacts:** Product Backlog, Sprint Backlog and Increment
+
+The 2020 Scrum Guide calls the roles accountabilities [2].
+
+**7. Which XP practices support quality, and how?**
+
+In test-first development, the test is written before the code, so every feature has a check. In pair programming, a second person reviews the code as it is written. Continuous integration runs the tests on every change, so errors are found early. Refactoring keeps the code simple, and small releases bring feedback sooner.
+
+**8. Can a team combine two process models? Give an example.**
+
+Yes. A team can take the parts that suit its project. One example is Scrum with a short prototyping sprint at the start. PeerTutor does something similar: it uses Crystal Clear, starts with a throwaway prototype, and makes the data model first, as in FDD.
+
+## 17. AI-use declaration
+
+I used an AI assistant in this experiment. It suggested the project idea and the scores, helped me compare the process models, and drafted the report and the viva answers. I decided to take a project outside the given list, work alone and choose a model from outside the handout. I also checked the report against my own list and had the missing parts and unclear wording fixed.
 
 ## References
 
 1. I. Sommerville, Software Engineering, 10th ed. Pearson, 2016.
-2. Anil Kumar K, “Experiment 1: Analysis and identification of suitable process models,” BCSE301P lab handout, VIT Vellore, December 2026.
-3. K. Schwaber and J. Sutherland, The Scrum Guide, November 2020. https://scrumguides.org
-4. A. Cockburn, Crystal Clear: A Human-Powered Methodology for Small Teams. Addison-Wesley, 2004.
+2. K. Schwaber and J. Sutherland, The Scrum Guide, November 2020. https://scrumguides.org
+3. A. Cockburn, Crystal Clear: A Human-Powered Methodology for Small Teams. Addison-Wesley, 2004.
 
 *Prepared by Kushal Bhogi (24BCE0909).*

@@ -1,206 +1,117 @@
-# Experiment 1: Analysis and identification of a suitable process model
+# Experiment 1: Choosing a Process Model
 
-| Item | Details |
-|---|---|
-| Course | BCSE301P Software Engineering Lab |
-| Faculty | Prof Anil Kumar K, SCOPE, VIT Vellore |
-| Experiment | 1 of 10 |
-| Student | Kushal Bhogi (24BCE0909) |
-| Project | PeerTutor: Campus Peer Tutoring and Session Booking System (own project, subject to faculty approval in Lab 1) |
-| Repository | https://github.com/kushalb420/peertutor |
-| Report and tag | `docs/exp1-process-model.md`, tag `exp1-final` (https://github.com/kushalb420/peertutor/tree/exp1-final) |
-| Decision matrix | `docs/exp1-decision-matrix.xlsx` |
-| Product backlog | `docs/exp1-product-backlog.csv` and the GitHub Projects board (https://github.com/users/kushalb420/projects/1) |
+Kushal Bhogi, 24BCE0909. BCSE301P Software Engineering Lab, VIT Vellore. 14 December 2026.
 
-## Aim, tools and expected outcomes
+## 1. Project title, team and roles
 
-**Aim:** to analyse the characteristics of the PeerTutor project and select, with written justification, the most suitable software process model.
+**PeerTutor: Campus Peer Tutoring and Session Booking System**
 
-**Tools:** Google Docs and MS Word for the report; Google Sheets for the scoring matrix (exported to `.xlsx` and committed); Git and GitHub for the repository; GitHub Projects for the team board.
-
-**Expected outcomes:**
-
-- compare classical (Waterfall), evolutionary (Incremental, Prototyping) and agile (Scrum, FDD, Crystal Clear) process models for one real project;
-- identify the six project factors that decide which model fits PeerTutor;
-- justify the choice with a weighted decision matrix and tailor the selected model for Experiments 2 to 10.
-
-## Data used in this experiment
-
-| Data set | File or location | What it holds |
-|---|---|---|
-| Project factor ratings | Section 3 below; sheet *Project Factors* in `docs/exp1-decision-matrix.xlsx` | Six factors rated 1 to 5 with a reason for each |
-| Criteria, weights and model scores | Section 5 below; sheet *Decision Matrix* in `docs/exp1-decision-matrix.xlsx` | Six criteria (weights add up to 100), six models scored 1 to 5, weighted scores and ranks |
-| Initial product backlog | `docs/exp1-product-backlog.csv`; issues #1 to #15 on the board | 15 user stories with MoSCoW priority, story points and acceptance criteria |
-
-## 1. Project title, team members and roles
-
-**Project title:** PeerTutor: Campus Peer Tutoring and Session Booking System
-
-This is a one-person team, so all four lab roles are held by the same student. The roles are still listed separately because each one carries its own duties in every experiment.
-
-| Role | Member | Responsibility in this project |
-|---|---|---|
-| Product owner | Kushal Bhogi (24BCE0909) | Owns the product backlog; keeps scope and requirements consistent from Exp 1 to Exp 10 |
-| Architect | Kushal Bhogi (24BCE0909) | Leads modelling in Modelio and draw.io (Exp 3 to Exp 8) |
-| Quality lead | Kushal Bhogi (24BCE0909) | Reviews each diagram against earlier ones; leads testing in Exp 9. A classmate is asked to peer-review each pull request, because a solo author cannot review their own work independently |
-| Scrum master and repository owner | Kushal Bhogi (24BCE0909) | Runs the GitHub Projects board, manages the repository, tags each experiment and submits on time |
+I am doing this project alone, so I hold all four lab roles. As product owner I look after the scope and the backlog. As architect I draw the models. As quality lead I check each model against the earlier ones and handle testing. As scrum master and repository owner I run the board and submit on time.
 
 ## 2. Project description
 
-PeerTutor is a web and mobile system that connects VIT students who need help in a course (learners) with senior students who have done well in that course (peer tutors). A tutor applies for a course, and a faculty mentor checks the tutor's grade in that course before approving them. Approved tutors publish weekly availability slots; learners search by course code, see tutors ranked by rating and availability, and book a one-to-one or small-group session, either in a campus study room or online through a video-meeting link. Learners spend credit points to book and tutors earn them, and late cancellations or no-shows cost points automatically. After each session both sides rate each other, and the faculty mentor resolves disputes. An administrator manages courses, study rooms and user roles. The system solves a real problem: before internal exams, students ask for help over scattered WhatsApp groups with no way to find a qualified tutor, check their availability or hold anyone to a booking.
+Before internal exams, students look for help in scattered WhatsApp groups. There is no easy way to find a senior who knows the course, see when they are free, or make sure both people turn up. PeerTutor is meant to fix that.
 
-**Actors**
+A senior applies to tutor a course, and a faculty mentor checks their grade and approves them. The tutor then posts free slots. A learner searches by course code, picks a tutor and books a session, either in a study room or online. Booking costs credit points and tutoring earns them. A no-show or a late cancellation costs points too. After the session, they rate each other.
 
-| Actor | What they do in PeerTutor |
-|---|---|
-| Learner (student) | Searches tutors by course, books and cancels sessions, joins the session, rates the tutor, tracks credit points |
-| Peer tutor (senior student) | Applies to tutor a course, publishes availability slots, accepts or declines group requests, marks attendance, earns credit points |
-| Faculty mentor | Verifies a tutor's eligibility for a course, approves or rejects tutor applications, resolves rating disputes and no-show appeals |
-| Administrator | Manages courses, study rooms, credit-point rules and user roles |
-| Video-meeting service (external system) | Creates a meeting link for each online session |
-| Notification service (external system) | Sends email and app reminders, booking confirmations and cancellation notices |
+The users are learners, tutors, faculty mentors and an administrator. PeerTutor also depends on two outside services, one for video links and one for notifications. Real payments, in-app chat and session recording are out of scope.
 
-**Scope for the semester:** tutor application and faculty verification, availability slots, tutor search and matching, booking with clash and room-capacity checks, online and offline sessions, attendance, ratings, the credit-point ledger with no-show penalties, and notifications.
-**Out of scope:** payments with real money, in-app chat, exam proctoring and recording of sessions.
-
-**Feature that adds design depth:** matching a learner to tutors by course eligibility, free slots and rating, combined with a credit-point ledger that must stay consistent when two learners try to book the last place in the same slot, or when a session is cancelled late.
+The hard part is booking. If two learners try to take the last place at the same moment, only one should get it, and the credit balance must still be right.
 
 ## 3. Project characteristics
 
-Each factor is rated from 1 (low) to 5 (high).
+Each factor is rated from 1 (low) to 5 (high), as the handout asks [1].
 
-| No. | Factor | Rating | Reason |
-|---|---|---|---|
-| 1 | Requirement clarity | 3 | The booking flow is clear, but the matching rules, credit values and penalty rules are not yet agreed. |
-| 2 | Expected requirement change | 4 | Credit values, ranking weights and cancellation windows will be tuned once classmates try the pilot. |
-| 3 | Technical risk | 3 | Concurrent booking of the last slot, keeping the credit ledger consistent and the video-service integration are moderate risks; the rest is standard CRUD. |
-| 4 | Need for early delivery | 4 | A usable booking version is wanted before the internal exams (CAT-2), when demand for help peaks. |
-| 5 | Availability of users for feedback | 5 | Learners and tutors are classmates and seniors, reachable every week in labs and hostels. |
-| 6 | Need for formal documentation or compliance | 3 | There is no regulator, but the lab requires a UML artefact every week and the system stores student grades, so data privacy matters. |
+- **Requirement clarity: 3.** The booking flow is clear, but the credit and penalty rules are not settled.
+- **Expected change: 4.** Those rules will need tuning once classmates try the system.
+- **Technical risk: 3.** Booking the last place and keeping credits correct are the main risks. The rest is ordinary.
+- **Need for early delivery: 4.** It is most useful if booking works before CAT-2.
+- **Access to users: 5.** The users are classmates and seniors, so feedback is easy to get.
+- **Need for documentation: 3.** There is no regulator, but the lab needs models every week and the system stores grades.
 
 ## 4. Models considered
 
-Six models were shortlisted. Four come from the course table: Waterfall, Incremental, Prototyping and Scrum. Two come from outside it: Feature-Driven Development (FDD) and Crystal Clear. The two outside models were added because the course table has no method designed for a one- or two-person team, and none that is built around a domain model the way the lab's Exp 3 to Exp 8 are. Spiral, RUP, XP, Kanban and the V-Model were left out. Spiral's risk cycles and RUP's role set are too heavy for one person. XP's pair programming is not possible alone. Kanban suits support work without release dates. The V-Model's test traceability is meant for safety-critical systems.
+Six models are compared here. Four are from the handout and two are from outside it.
 
-| Model | Short description | Why it was considered for PeerTutor |
-|---|---|---|
-| Waterfall | Requirements, design, coding, testing and deployment happen once, in sequence; each phase is signed off before the next. | The lab experiments run in a fixed order (requirements, then design, then testing), which looks like a waterfall on paper. |
-| Incremental | The system is planned up front and delivered in increments, each adding a working feature set (for example booking first, credits later). | Early delivery of the booking core before exams is valuable. |
-| Prototyping | A quick, throwaway mock-up of the screens is shown to users to settle unclear requirements before real development. | Matching results and the booking screens are hard to specify without showing users something. |
-| Scrum | Fixed-length sprints from a prioritised product backlog; three roles (product owner, scrum master, developers), five events and three artefacts. | Requirements will change and users are easy to reach. |
-| Feature-Driven Development (FDD) *(not in course table)* | Five steps: develop an overall domain model, build a feature list, plan by feature, then design by feature and build by feature in iterations of two weeks or less. Each feature is a small client-valued function ("book a slot for a learner"). | PeerTutor has a clear domain (tutor, slot, booking, credit entry), and FDD's model-first style matches the UML-heavy lab. |
-| Crystal Clear *(not in course table)* | Alistair Cockburn's lightest member of the Crystal family, for teams of about one to eight people. It is defined by properties rather than fixed ceremonies: frequent delivery, reflective improvement, close communication, personal safety, focus, easy access to expert users, and a technical environment with automated tests, configuration management and frequent integration. The team shapes its own methodology and its own set of work products. | It is designed for very small teams. It asks for frequent delivery and direct access to users, which PeerTutor has, and it lets the team choose its work products, so the lab's UML artefacts can be made part of the method. |
+**Waterfall** finishes each phase before starting the next. It suits fixed requirements, which PeerTutor doesn't have [2].
+
+**Incremental** delivers the system in planned parts. Booking could come first and credits later.
+
+**Prototyping** shows users a quick mock-up to settle unclear requirements. It helps with screens, but the mock-up is not a working release.
+
+**Scrum** works in short sprints from a backlog, with three roles and five events [3]. It handles change well, but it expects a team.
+
+**Feature-Driven Development (FDD)** starts with a domain model and then builds one small feature at a time. The modelling fits this lab, but its roles need several people.
+
+**Crystal Clear** is a light method for small teams. It asks for frequent delivery, regular reflection and easy access to users, and leaves the team to choose its own documents [4].
 
 ## 5. Weighted decision matrix
 
-**Criteria and weights** (they add up to 100). The weights follow the ratings in Section 3: changing requirements and early release carry the most weight, and because this is a one-person team, low process overhead and documentation each get 15.
-
-Weighted score = Σ (weight × score) ÷ 100. Scores run from 1 (poor fit) to 5 (excellent fit) for this project.
+The weights add up to 100. Handling change and releasing early matter most here, so they carry the most weight.
 
 | Criterion | Weight | Waterfall | Incremental | Prototyping | Scrum | FDD | Crystal Clear |
-|---|---:|---:|---:|---:|---:|---:|---:|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | Handles changing requirements | 25 | 1 | 3 | 4 | 5 | 4 | 5 |
-| Early working release (before CAT-2) | 20 | 1 | 4 | 2 | 5 | 4 | 5 |
+| Early working release | 20 | 1 | 4 | 2 | 5 | 4 | 5 |
 | Frequent user feedback | 15 | 1 | 3 | 5 | 5 | 3 | 5 |
-| Risk control (booking concurrency, credit ledger) | 10 | 2 | 3 | 3 | 4 | 4 | 3 |
-| Fits a one-person team with low overhead | 15 | 4 | 4 | 4 | 3 | 2 | 5 |
-| Documentation and traceability (UML in Exp 2 to Exp 10) | 15 | 5 | 3 | 2 | 2 | 5 | 3 |
-| **Weighted score (out of 5)** | **100** | **2.15** | **3.35** | **3.35** | **4.15** | **3.70** | **4.50** |
+| Risk control | 10 | 2 | 3 | 3 | 4 | 4 | 3 |
+| Fits a one-person team | 15 | 4 | 4 | 4 | 3 | 2 | 5 |
+| Documentation | 15 | 5 | 3 | 2 | 2 | 5 | 3 |
+| Weighted score | 100 | 2.15 | 3.35 | 3.35 | 4.15 | 3.70 | 4.50 |
 
-**Reasons for the less obvious scores**
-
-- *Crystal Clear, team fit 5 vs Scrum 3:* Scrum's three roles and five events assume a team; with one person they become one person holding meetings with themselves. Crystal Clear fixes no roles or ceremonies and is meant for the smallest teams.
-- *Crystal Clear, documentation 3 vs Scrum 2:* in Crystal the team chooses its work products during methodology shaping, so the lab's UML models can be written into the method itself. Scrum names no design documents at all.
-- *Crystal Clear, risk control 3:* risk is handled only through frequent delivery and reflection, without the up-front domain model that gives FDD and Scrum's backlog ordering their edge, so it scores below them.
-- *FDD, team fit 2:* FDD assumes a chief programmer, class owners and feature teams, with design and code inspections by other people; one person cannot fill these roles meaningfully.
-
-**Calculation**
-
-| Model | Σ (weight × score) | ÷ 100 |
-|---|---|---:|
-| Waterfall | 25×1 + 20×1 + 15×1 + 10×2 + 15×4 + 15×5 = 25 + 20 + 15 + 20 + 60 + 75 = 215 | 2.15 |
-| Incremental | 25×3 + 20×4 + 15×3 + 10×3 + 15×4 + 15×3 = 75 + 80 + 45 + 30 + 60 + 45 = 335 | 3.35 |
-| Prototyping | 25×4 + 20×2 + 15×5 + 10×3 + 15×4 + 15×2 = 100 + 40 + 75 + 30 + 60 + 30 = 335 | 3.35 |
-| Scrum | 25×5 + 20×5 + 15×5 + 10×4 + 15×3 + 15×2 = 125 + 100 + 75 + 40 + 45 + 30 = 415 | 4.15 |
-| FDD | 25×4 + 20×4 + 15×3 + 10×4 + 15×2 + 15×5 = 100 + 80 + 45 + 40 + 30 + 75 = 370 | 3.70 |
-| Crystal Clear | 25×5 + 20×5 + 15×5 + 10×3 + 15×5 + 15×3 = 125 + 100 + 75 + 30 + 75 + 45 = 450 | 4.50 |
-
-The same calculation is done with formulas in `docs/exp1-decision-matrix.xlsx` (sheet *Decision Matrix*: `SUMPRODUCT` of the weight column and each model column, divided by 100; the selected model is picked with `INDEX`/`MATCH` on the maximum score).
-
-**Ranking:** Crystal Clear 4.50, Scrum 4.15, FDD 3.70, Incremental and Prototyping tied at 3.35, and Waterfall 2.15.
+Each weighted score is the sum of weight × score, divided by 100. For Crystal Clear that is (25×5 + 20×5 + 15×5 + 10×3 + 15×5 + 15×3) ÷ 100 = 450 ÷ 100 = **4.50**. The other five are worked out the same way in the [spreadsheet](exp1-decision-matrix.xlsx).
 
 ## 6. Selected model and justification
 
-**Decision:** PeerTutor will use **Crystal Clear, with one-week iterations**. It starts with a one-week **Iteration 0** that combines Crystal's methodology-shaping workshop with a **throwaway prototype** of the search, booking and credit screens. It also takes **FDD's idea of a domain model built first**: Exp 3 (ER model) and Exp 6 (class model) are listed as required work products.
+> **Crystal Clear, with one-week iterations**  
+> It scored 4.50 out of 5. Scrum came second with 4.15.
 
-Crystal Clear wins by 0.35 over Scrum. The margin comes from team fit and documentation. On the four product-related criteria alone, Scrum is slightly ahead (340 against 330 weighted points, because of risk control). That gap is small, and it is covered by putting the booking and credit-ledger stories early (Section 8). Crystal Clear is chosen because it fits a single developer who also has weekly lab documentation, and it is not meaningfully weaker on anything else.
+I chose it for four reasons.
 
-Reasons tied to this project:
+1. **It fits one person.** Scrum's meetings and roles make little sense when I am the whole team. Crystal Clear doesn't force them on me.
+2. **It delivers early.** Working software goes out often, which gives booking a chance to be ready before exams.
+3. **The users are nearby.** Crystal Clear relies on easy access to users, and mine are in the same classes and hostels.
+4. **It leaves room for lab documents.** I can make the UML models part of the method.
 
-1. **It is designed for teams this small.** Crystal Clear is meant for the smallest teams and fixes no roles or ceremonies. A one-person PeerTutor team does not have to act out a sprint review or a daily stand-up with itself; it keeps only the practices that help.
-2. **Frequent delivery fits the CAT-2 deadline.** Crystal Clear requires working, tested code to be delivered to users regularly. With one-week iterations, a usable version of tutor search plus booking can reach classmates after about four iterations, before demand peaks at exam time.
-3. **Easy access to expert users is already true.** Crystal Clear lists this as a property for success. Learners and tutors are classmates and seniors, and the faculty mentor is the course faculty, so each week's work can be shown to real users.
-4. **Requirements will change, and reflective improvement handles that.** Credit values, the ranking of tutors and the cancellation window will be tuned after the pilot. The end-of-iteration reflection workshop is where both the product and the process are adjusted.
-5. **The team chooses its work products, so lab documentation is part of the method.** Methodology shaping in Iteration 0 lists the UML models from Exp 2 to Exp 10 as required work products. This covers the documentation weakness that agile methods usually have.
+The gap to Scrum is small. If I look only at the four criteria about the product, Scrum is slightly ahead because it scores better on risk. Crystal Clear wins on team size and documentation. To cover the weaker risk score, I plan to build booking and credits early.
+
+I also borrowed two ideas from the other models. The project starts with a throwaway prototype, and the data model is made before the main coding, as in FDD.
 
 ## 7. Tailoring
 
-**Iteration and delivery length:** one-week iterations, Monday to Sunday, so each lab session falls inside one iteration and each experiment is that iteration's documentation goal. Code is integrated every iteration, and a user-visible release goes to the pilot users every three iterations.
+Each iteration is one week, so every lab falls inside one. Iteration 0 is for the prototype and for setting up the process. After that, pilot users get a new release every three iterations.
 
-**Crystal Clear properties and how PeerTutor meets them:**
+I am keeping the meetings short. Monday is for planning the week, and Sunday is for a 15-minute look at what worked and what didn't. On other days I leave a short note on the board. The lab session is where I show the work and collect feedback.
 
-| Property | How it is applied |
-|---|---|
-| Frequent delivery | Tested increment every week; pilot release every 3 iterations |
-| Reflective improvement | 15-minute reflection workshop at the end of each iteration |
-| Close (osmotic) communication | With one developer this means a single board and repository that hold all the information; classmates and the faculty mentor are reached in person at each lab |
-| Personal safety | Peer reviewers are asked for blunt feedback, and every issue they raise is logged on the board |
-| Focus | Work-in-progress limit of 2 cards; two blocks of focus time a week with no other coursework |
-| Easy access to expert users | Two or three classmate learners, one senior tutor and the faculty mentor review each pilot release |
-| Technical environment | Git with pull requests, automated tests from Exp 9, CI workflow in `.github/workflows/` |
+Work counts as done when it is committed, a classmate has been asked to look at it, the related models are updated and its card is in Done.
 
-**Meetings and practices, scaled to one person:**
+Experiments 2 to 10 give one main output per iteration: the WBS and schedule, ER diagram, data flow diagrams, state and activity diagrams, use-case and class diagrams, interaction diagrams, architecture, tests, and finally the UI design. The tools are ProjectLibre, MySQL Workbench, draw.io, Modelio, JUnit, Selenium, JMeter and Figma, with Git and GitHub throughout.
 
-| Practice | When | How it runs |
-|---|---|---|
-| Methodology-shaping workshop | Once, in Iteration 0 (and reviewed after Exp 5) | Decide the iteration length, board columns, Definition of Done and the list of work products for Exp 2 to Exp 10 |
-| Blitz planning | Start of each 3-iteration delivery, 30 minutes | Lay out the backlog cards, estimate them and pick what goes into the next release |
-| Iteration planning | Monday, 20 minutes | Move the iteration's cards into the *Sprint* column on the board |
-| Daily check-in | Daily, 5 minutes | A written note on the board: done, next, blocked |
-| User review | At the lab session, or at each pilot release | Demo to the faculty mentor and classmate users; log their feedback as new backlog cards |
-| Reflection workshop | Sunday, 15 minutes | Keep / Problems / Try list, recorded in `docs/reflection.md` |
+The [first backlog](exp1-product-backlog.csv) has 15 user stories. They are on the [GitHub board](https://github.com/users/kushalb420/projects/1) along with the lab deliverables.
 
-**Definition of Done:** the code or model is committed through a pull request, a classmate has peer-reviewed it, the affected UML models are updated, the board card is in *Done*, and the experiment is tagged `expN-final`.
+## 8. Risks and how I will reduce them
 
-**Work products planned for Experiments 2 to 10:**
+**Slipping discipline.** Crystal Clear has few fixed rules, so it is easy to skip things. The weekly plan and the board are there to keep me on track.
 
-| Exp | Iteration | Work product | Tool |
-|---|---|---|---|
-| 2 | Iteration 1 | Work breakdown structure, effort estimate and Gantt chart | ProjectLibre |
-| 3 | Iteration 2 | ER diagram and `schema.sql` (users, courses, slots, bookings, credit ledger); this is the first domain model | MySQL Workbench |
-| 4 | Iteration 3 | Context diagram, level-1 and level-2 DFDs, data dictionary | draw.io |
-| 5 | Iteration 4 | State diagram for a booking, activity diagram for search and booking | Modelio / draw.io |
-| 6 | Iteration 5 | Use-case diagram with descriptions, class diagram (domain model refined) | Modelio |
-| 7 | Iteration 6 | Sequence and communication diagrams for booking and cancellation | Modelio |
-| 8 | Iteration 7 | Component and deployment diagrams, architecture style | Modelio / draw.io |
-| 9 | Iteration 8 | Unit, UI and load tests for booking and credits | JUnit, Selenium, JMeter |
-| 10 | Iteration 9 | UI design and screens | Figma (free tier) or draw.io |
+**Nobody checking my work.** Working alone, I can miss my own mistakes. I will ask a classmate to review changes and note any feedback from the lab on the board.
 
-**Tools:** Git and GitHub (repository, pull requests, tags), GitHub Projects (board with columns Backlog, Sprint, In progress, Review and Done, as the lab requires), Google Sheets (decision matrix, exported to .xlsx), and the modelling tools above.
+**Finding serious bugs late.** A double booking or a wrong balance would hurt trust in the system, so these parts get built and tested early.
 
-**Initial product backlog:** 15 user stories with priorities and story points, in `docs/exp1-product-backlog.csv` and on the GitHub Projects board.
+**Too many new ideas.** Feedback can keep adding work. New ideas go to the backlog first and wait for the next planning session.
 
-## 8. Risks of the chosen model and how they will be reduced
+## 9. Use of AI
 
-| Risk | Effect on PeerTutor | Mitigation |
-|---|---|---|
-| Crystal Clear gives few fixed rules, so discipline can slip | Iterations drift and no increment is delivered | The practices are fixed in Iteration 0 and written in this report; the board shows each iteration's due date |
-| No independent review, because one person does everything | Errors in diagrams or code go unnoticed | A classmate peer-reviews every pull request; the quality-lead checklist is run before each tag; faculty feedback in the lab is logged as backlog cards |
-| The method is less well known than Scrum | Reviewers and the viva expect Scrum terms | The tailoring table maps each Crystal practice to its Scrum equivalent; the board uses the lab's standard columns |
-| Risk handling relies only on frequent delivery (lowest risk score, 3) | Double booking of the last slot or wrong credit balances are found late | Booking and ledger stories are placed high on the backlog; booking runs in a single database transaction with a row lock; tests for them are written first (Exp 9) |
-| Scope creep from constant user feedback | The core booking feature is late for CAT-2 | MoSCoW priorities; each delivery has one goal fixed at blitz planning; new ideas go to the backlog |
-| The Iteration 0 prototype is mistaken for the product | Throwaway screens end up in the code base | The prototype stays as wireframes and is not committed to `src/` |
+I used Claude, an AI assistant, in this experiment. The handout asks for AI use to be recorded [1], so here is what it did and what I did.
 
----
+**What I asked for.** I asked it to help me complete the experiment from the handout. It suggested the project idea, compared the models, proposed the ratings and scores, drafted the text, and set up the spreadsheet, repository and board.
 
-*Prepared by Kushal Bhogi (24BCE0909).*
+**What I decided.** I chose to do a project outside the given list and to work alone. I asked for the final model to be one that is not in the handout, and I picked the tools.
+
+**What I changed.** I checked the work against my own list of requirements and had the gaps fixed. I had the screenshots retaken, and asked for the report to be shorter and simpler.
+
+## References
+
+1. Anil Kumar K, “Experiment 1: Analysis and identification of suitable process models,” BCSE301P lab handout, VIT Vellore, December 2026.
+2. I. Sommerville, Software Engineering, 10th ed. Pearson, 2016.
+3. K. Schwaber and J. Sutherland, The Scrum Guide, November 2020. https://scrumguides.org
+4. A. Cockburn, Crystal Clear: A Human-Powered Methodology for Small Teams. Addison-Wesley, 2004.

@@ -14,6 +14,10 @@ PeerTutor connects students who need help in a course with senior students who d
 
 Crystal Clear with one-week iterations, a prototyping Iteration 0, and the lab UML models as required work products. See [docs/exp1-process-model.md](docs/exp1-process-model.md).
 
+## Plan
+
+27 work packages, 14 December 2026 to 1 March 2027. See [docs/exp2-wbs/exp2-wbs-estimation.md](docs/exp2-wbs/exp2-wbs-estimation.md).
+
 ## Repository layout
 
 ```
